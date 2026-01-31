@@ -1,0 +1,425 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa, #e4e8f0);
+    --card-bg: linear-gradient(145deg, #ffffff, #eef1f8);
+    --card-border: rgba(255, 255, 255, .6);
+    --text: #1f2937;
+    --muted: #6b7280;
+    --x: #e63946;
+    --o: #457b9d;
+}
+
+body.dark {
+    --card-bg: linear-gradient(145deg, #1f2347, #14172e);
+    --card-border: rgba(255, 255, 255, .08);
+    --text: #f1f5f9;
+    --muted: #9ca3af;
+    --x: #ff5f6d;
+    --o: #5f9cff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    transition: .5s;
+}
+
+body.bg-purple {
+    --bg-gradient: linear-gradient(135deg, #667eea, #764ba2)
+}
+
+body.bg-green {
+    --bg-gradient: linear-gradient(135deg, #11998e, #38ef7d)
+}
+
+body.bg-pink {
+    --bg-gradient: linear-gradient(135deg, #ff512f, #dd2476)
+}
+
+body.bg-blue {
+    --bg-gradient: linear-gradient(135deg, #396afc, #2948ff)
+}
+
+body.bg-orange {
+    --bg-gradient: linear-gradient(135deg, #ff8008, #ffc837)
+}
+
+/* MAIN CARD */
+.game-card {
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 30px;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 30px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, .18), inset 0 1px 0 var(--card-border);
+    position: relative;
+    backdrop-filter: blur(14px);
+    transition: .4s;
+}
+
+/* TOGGLES */
+.theme-toggle {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.options-toggle {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* TITLE */
+.game-title {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--x), var(--o));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* SCOREBOARD */
+.score-board {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.player {
+    flex: 1;
+    padding: 14px;
+    border-radius: 22px;
+    text-align: center;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+}
+
+.player.x {
+    background: linear-gradient(135deg, rgba(230, 57, 70, .18), rgba(230, 57, 70, .06));
+    color: var(--x);
+}
+
+.player.o {
+    background: linear-gradient(135deg, rgba(69, 123, 157, .18), rgba(69, 123, 157, .06));
+    color: var(--o);
+}
+
+.player span {
+    font-size: 1.8rem
+}
+
+/* STATUS */
+.status {
+    text-align: center;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* BOARD */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.cell {
+    height: 90px;
+    background: linear-gradient(145deg, #ffffff, #e8ecf5);
+    border-radius: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, .9), 0 6px 14px rgba(0, 0, 0, .12);
+}
+
+body.dark .cell {
+    background: linear-gradient(145deg, #2a2f63, #1c204a);
+}
+
+.cell:hover {
+    transform: scale(1.08)
+}
+
+.cell.X {
+    color: var(--x);
+    animation: pop .3s
+}
+
+.cell.O {
+    color: var(--o);
+    animation: spin .4s
+}
+
+.cell.win {
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #fff
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.4)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(180deg) scale(.4)
+    }
+
+    to {
+        transform: rotate(0) scale(1)
+    }
+}
+
+/* THEME DOTS */
+.bottom-themes {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.theme-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .4);
+}
+
+.t-purple {
+    background: linear-gradient(135deg, #667eea, #764ba2)
+}
+
+.t-green {
+    background: linear-gradient(135deg, #11998e, #38ef7d)
+}
+
+.t-pink {
+    background: linear-gradient(135deg, #ff512f, #dd2476)
+}
+
+.t-blue {
+    background: linear-gradient(135deg, #396afc, #2948ff)
+}
+
+.t-orange {
+    background: linear-gradient(135deg, #ff8008, #ffc837)
+}
+
+/* POPUP */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: .4s;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup {
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 32px;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 320px;
+    text-align: center;
+    animation: popup .6s;
+    box-shadow: 0 35px 70px rgba(0, 0, 0, .35);
+}
+
+@keyframes popup {
+    0% {
+        transform: scale(.4)
+    }
+
+    60% {
+        transform: scale(1.1)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+.crown {
+    font-size: 3.6rem;
+    animation: float 1.3s infinite alternate;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-14px)
+    }
+}
+
+/* BUTTONS */
+.playAgain {
+    margin-top: 14px;
+    padding: 12px;
+    border: none;
+    border-radius: 28px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, #ff512f, #dd2476, #11998e, #38ef7d);
+    background-size: 300% 100%;
+    animation: btn 3s linear infinite;
+}
+
+@keyframes btn {
+    to {
+        background-position: 300% 0
+    }
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: 50%;
+    left: 50%;
+    animation: explode 1.4s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) rotate(720deg);
+        opacity: 0
+    }
+}
+
+/* OPTIONS PANEL */
+#optionsPanel {
+    position: fixed;
+    top: 60px;
+    left: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 16px 20px;
+    border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .25);
+    display: none;
+    z-index: 999;
+    width: 200px;
+    transition: .4s;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: #4ade80;
+}
+
+input:checked+.slider:before {
+    transform: translateX(24px);
+}
+
+#optionsPanel label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* RESET BUTTON GRADIENT */
+.btn-gradient {
+    background: linear-gradient(90deg, #ff512f, #dd2476, #11998e, #38ef7d);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 0;
+    text-align: center;
+    cursor: pointer;
+    background-size: 200% 100%;
+    animation: btn 3s linear infinite;
+}
+
+/* MOBILE */
+@media(max-width:480px) {
+    .cell {
+        height: 70px;
+        font-size: 2.2rem;
+    }
+
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .score-board {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
